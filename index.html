@@ -2101,6 +2101,35 @@ html.gql #sn .snemg::before{animation:none!important;display:none}
 @media (prefers-reduced-motion:reduce){#L .sl.full::after,#L .sl.crit::after,#R .sl.full::after,#R .sl.crit::after,.sp-mn::before{animation:none}}
 </style>
 <style id="gzcss">
+/* Golpe crítico en vuelo: la babosa parpadea en blanco (ciclo de 0,4 s) hasta que impacta */
+#fld .pj.gzcrf .pt:not(.gh),#fld .pj.gzcrf .pf img,#fld .pj.gzcrf .pi{animation:gzcrf .4s steps(1,end) infinite}
+#fld .pj.gzcrf .pt.gh{animation:gzcrfg .4s steps(1,end) infinite}
+#fld .pj.gzcrf:not(.pjt):not(.pjf){animation:gzcrb .4s steps(1,end) infinite}
+@keyframes gzcrf{50%{filter:brightness(0) invert(1) drop-shadow(0 0 4px #fff)}}
+@keyframes gzcrfg{0%{filter:brightness(1.5) saturate(.75)}50%{filter:brightness(0) invert(1)}}
+@keyframes gzcrb{50%{background-color:#fff;box-shadow:0 0 12px 3px #fff}}
+@media (prefers-reduced-motion:reduce){#fld .pj.gzcrf .pt:not(.gh),#fld .pj.gzcrf .pf img,#fld .pj.gzcrf .pi,#fld .pj.gzcrf .pt.gh,#fld .pj.gzcrf:not(.pjt):not(.pjf){animation:none;filter:drop-shadow(0 0 6px #fff)}}
+/* Minijuegos: botón del menú lateral y pantalla de selección */
+.pxb.mini{border-image-source:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAY0lEQVR4XmNkgAIvJYb/MDY2sO0eAyNIHEyAFG/dvgKfegZvzwiwJkaY4s+bG/Bq4PVtAGtiwqsKCWysTQHziNYAAyRrYIHpfPn8C1GuI9kG2mtAiThY0GEDs858gUQcqUkDANp0INdxeL7hAAAAAElFTkSuQmCC")}
+.pxi.mini{background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAAjklEQVR4XmNkwAKEOOX/Iwu/+/6QEV0ZE7oASNPbQG0GMP72AEyjGwQCGBpRQLQ3NgcRoREPwHA7CBDjR5wApBmb3/ACkIZr996DMS7N+AMHD2CByeFzFrIcLE7BgQOSiF39AK/zJ6h4MxTc2cqwOFQBrJmRGE3oAKQZ7NTdux/itQ0bgDuVFJ3Y0i7RAABCjzgdrtTdwwAAAABJRU5ErkJggg==")}
+#ov .mgx h2{text-align:center;margin:0 0 6px}
+#ov .mgx .mgs{text-align:center;font-size:.82em;opacity:.8;margin:0 0 12px;line-height:1.35}
+#ov .mgx .mgc{box-sizing:border-box;cursor:pointer;text-align:left;display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;padding:10px 12px;border:3px solid #000;border-radius:12px;box-shadow:inset 0 0 0 2px #ffffff22,0 4px 0 #000;font-family:inherit;color:#fff;transition:transform .12s}
+#ov .mgx .mgc:hover{transform:translateY(-2px)}
+#ov .mgx .mgc:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px #ffffff22,0 1px 0 #000}
+#ov .mgx .mgc:focus-visible{outline:3px dashed #fff;outline-offset:2px}
+#ov .mgx .mgpz{background:linear-gradient(#e2502c,#a8281a)}
+#ov .mgx .mgmw{background:linear-gradient(#3d2f6e,#211845)}
+#ov .mgx .mgc img{width:68px;height:68px;object-fit:cover;object-position:top;border-radius:10px;border:3px solid #000;background:#0006;flex:none}
+#ov .mgx .mgt{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+#ov .mgx .mgl{display:flex;gap:6px;font-size:20px;letter-spacing:1px;line-height:1}
+#ov .mgx .mgpz .mgl b{color:#ffe08a}#ov .mgx .mgpz .mgl i{color:#fff;font-style:normal}
+#ov .mgx .mgmw .mgl b{color:#ff7ad9}#ov .mgx .mgmw .mgl i{color:#7fe8ff;font-style:normal}
+#ov .mgx .mgt,#ov .mgx .mgt *{text-align:left!important}
+#ov .mgx .mgc small{display:block;font-size:12px;color:#fff;opacity:.95;line-height:1.3;text-shadow:0 1px 0 #0008}
+#ov .mgx .mgc em{font-style:normal;font-size:11px;opacity:.75}
+#ov .mgx .mgc .mgp{flex:none;font-size:14px;font-family:inherit;padding:6px 10px;border:3px solid #000;border-radius:8px;background:#ffd84a;color:#2a1600;box-shadow:0 3px 0 #000}
+@media (max-width:380px){#ov .mgx .mgc img{width:56px;height:56px}#ov .mgx .mgl{font-size:17px}#ov .mgx .mgc .mgp{display:none}}
 /* Regalo de Navidad (Christmas Narwhaddle) */
 .shc>.shrr.shgf{background:linear-gradient(90deg,#c62828,#e53935 50%,#1f8a4c 50.1%,#22994f)!important;color:#fff!important;text-shadow:0 1px 0 #000;white-space:nowrap;letter-spacing:0;font-size:9px!important}
 #ov .gzXm h2{color:#ffd23f}
@@ -3485,7 +3514,7 @@ function proj(o,id,lv,dmg,cr,x={}){const d=id?S[id]:null,n=document.createElemen
   if(fcc&&fa&&fb){n.className+=' pjf'+(o==='e'?' fe':'');n.innerHTML='<canvas width="220" height="110"></canvas><span class="pf"><img src="'+fa+'" alt=""></span><span class="pf b"><img src="'+fb+'" alt=""></span><b>'+lv+'</b>'}
   else if(ts){n.className+=' pjt pl'+Math.max(1,Math.min(3,lv||1))+(o==='e'?' fe':'');n.style.setProperty('--tc',trfRGB(d).join(','));const im='<img class="pt" src="'+ts+'" alt="">';n.innerHTML='<span class="pw w2"><img class="pt gh g2" src="'+ts+'" alt=""></span><span class="pw w1"><img class="pt gh g1" src="'+ts+'" alt=""></span><span class="pw"><img class="pt" src="'+ts+'" alt="'+d.n+'"></span><b>'+lv+'</b>'}
   else if(d){n.style.background=CL[d.el]||'#999';n.innerHTML=ic(d,'pi')+'<b>'+lv+'</b>'}
-  n.style.top=(o==='p'?50:50)+'%';$('#fld')?.appendChild(n);
+  n.style.top=(o==='p'?50:50)+'%';if(cr&&!x.mini)n.classList.add('gzcrf');$('#fld')?.appendChild(n);
   const ab=x.ab??(d?d.ab:'');
   const p={o,id,lv,dmg,cr,x:o==='p'?9:91,v:(d?(d.n==='Punzante'?65:(d.n==='Trilladora'||d.n==='Firenzar')?55:45):45)*1.15*(x.vm||1),n,d:0,ext:1,fs:ab.includes('F')?1:0,...x,ab};p.v0=p.v/(x.vm||1);if(p.corr){const b0=p.ext||1,tg=o==='p'?'e':'p';Object.defineProperty(p,'ext',{get:()=>b0*(1+.3*negs(SD[tg])),set:()=>{},enumerable:true,configurable:true})}P.push(p);if(!x.mini)avRx(o,'sho');
   if(n.classList.contains('pjf')){p.cv=n.firstChild;p.fc=FUC[d.n];p.fx0=p.x;PF.add(p);if(!pfRaf)pfRaf=requestAnimationFrame(pfLoop)}
@@ -4643,7 +4672,7 @@ Object.assign(TRD,{"Últimas partidas":"Recent runs","Exportar partida":"Export 
 Object.keys(TRD).filter(k=>/^Elemental de /.test(k)).forEach(k=>{TRD[k.replace(/^Elemental de /,'El. ')]=String(TRD[k]).replace(/Elemental/,'El.')});Object.keys(TRD).filter(k=>/^Elemental /.test(k)).forEach(k=>{TRD[k.replace(/^Elemental/,'El.')]=String(TRD[k]).replace(/Elemental/,'El.')});
 function langBtn(){document.body.classList.remove('mpov');['langb','fsb','achb','profb','mnb','sdp','sdb'].forEach(i=>{const o=document.getElementById(i);if(o)o.remove()});SDO=0;if(G.scr!=='m'||document.body.classList.contains('plov'))return;const d=document.body,mkb=(id,ic,ti,right,fn)=>{const b=document.createElement('button');b.id=id;b.className='pxb pxs menu';b.title=ti;b.setAttribute('aria-label',ti);b.innerHTML='<i class="pxi '+ic+'"></i>';b.style.cssText='position:fixed;z-index:40;top:max(10px,env(safe-area-inset-top));right:calc('+right+'px + max(0px,env(safe-area-inset-right)))';b.onclick=fn;d.appendChild(b)};
  mkb('mnb','menu','Menú',10,()=>sdTog());if(document.documentElement.requestFullscreen)mkb('fsb','fs','Pantalla completa',70,fsToggle);
- d.insertAdjacentHTML('beforeend','<div id="sdb" onclick="sdTog(0)"></div><div id="sdp"><div class="sdt"><span>Menú</span>'+pxB('pxs menu','x','',"sdTog(0)",'')+'</div>'+pxB('logr','logr','Logros',"sdGoTo(()=>{G.scr='lg';render()})")+pxB('prof','prof','Perfil',"sdGoTo(()=>{G.scr='prof';render()})")+pxB('lang','lang','Idioma',"sdGoTo(langOv)")+pxB('mp','mp','Multijugador',"sdGoTo(mpEnter)",'font-size:15px;letter-spacing:0')+pxB('play shp','shp','Tienda',"sdGoTo(()=>{G.scr='shp';render()})")+pxB('help cred','cred',(()=>{try{return T2('Créditos','Credits')}catch(e){return 'Créditos'}})(),"sdGoTo(crOv)")+'</div>')}
+ d.insertAdjacentHTML('beforeend','<div id="sdb" onclick="sdTog(0)"></div><div id="sdp"><div class="sdt"><span>Menú</span>'+pxB('pxs menu','x','',"sdTog(0)",'')+'</div>'+pxB('logr','logr','Logros',"sdGoTo(()=>{G.scr='lg';render()})")+pxB('prof','prof','Perfil',"sdGoTo(()=>{G.scr='prof';render()})")+pxB('lang','lang','Idioma',"sdGoTo(langOv)")+pxB('mp','mp','Multijugador',"sdGoTo(mpEnter)",'font-size:15px;letter-spacing:0')+pxB('play shp','shp','Tienda',"sdGoTo(()=>{G.scr='shp';render()})")+pxB('mini','mini',(()=>{try{return T2('Minijuegos','Minigames')}catch(e){return 'Minijuegos'}})(),"sdGoTo(()=>window.mgOv&&mgOv())")+pxB('help cred','cred',(()=>{try{return T2('Créditos','Credits')}catch(e){return 'Créditos'}})(),"sdGoTo(crOv)")+'</div>')}
 function fitLand(){const H=innerHeight,W=innerWidth,land=W>H*1.2&&H<=620,b=document.body;b.classList.toggle('land',land);const wide=W>H*1.2;if(b.classList.contains('wide')!==wide){b.classList.toggle('wide',wide);if(typeof G!=='undefined'&&G.scr==='s'&&typeof render==='function')setTimeout(render,0)}const st=document.documentElement.style;st.setProperty('--H',H+'px');if(!land&&wide&&H>620){const fd=Math.max(150,Math.min(270,Math.round(H*.25)));st.setProperty('--fhd',fd+'px')}else st.removeProperty('--fhd');if(!land)return;const ph=b.classList.contains('phone'),fh=ph?Math.round(H*.2):Math.max(60,Math.min(100,Math.round(H*.22))),sideW=2*(2*52+4)+30,fixed=ph?8+38+14+6+fh+10:8+36+18+fh+14;let cs=Math.floor((H-fixed-(R-1)*2)/R);const csW=Math.floor((W-sideW-30)/C);cs=Math.max(22,Math.min(cs,csW,64));st.setProperty('--fh',fh+'px');st.setProperty('--cs',cs+'px');st.setProperty('--C',C)}
 addEventListener('resize',fitLand);addEventListener('orientationchange',()=>setTimeout(fitLand,250));
 document.body.classList.toggle('phone',Math.min(screen.width,screen.height)<=700);
@@ -4713,11 +4742,11 @@ function gzMapH(){if(G.mp||!G.sl||!Array.isArray(G.bs))return '';const RP=RPm(),
     const lb=b?T2('Jefe','Boss'):T2('Ronda','Round')+' '+(r+1),tg=dn?T2('Vencido','Defeated'):cur?(bt?T2('Ahora','Now'):T2('Siguiente','Next')):'';
     return `<div class="gzI ${dn?'dn':b?'bs':'sh'}${cur?' cur':''}" style="--x:${q[0]}%;--y:${q[1]}%;--mx:${mpo[r][0]}%;--my:${mpo[r][1]}%;--d:${(-r*.7).toFixed(2)}s"><img class="gzIs" src="${gzIsl(f,r)}" alt="">${cur?'<i class="gzRg"></i>':''}<div class="gzC"><i class="gzSh"></i><img src="${im}" alt=""></div><span class="gzL"><b>${lb}</b>${tg?`<em>${tg}</em>`:''}</span></div>`}).join('');
   return `<div class="gzMapW"><div class="gzMapH"><b>${T2('Piso','Floor')} ${f+1}</b><span>${T2('Jefe','Boss')}: <i>${B[0]}</i></span></div><div class="gzMap"><div class="gzSt"><svg class="gzP gzPd" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${pth(pos,1)}"/></svg>${it}</div></div><div class="gzBar"><i></i></div></div>`}
-// Mejoras permanentes: una gratis al completar cada piso. Nivel 2 tras completar el piso 3, nivel 3 tras completar el piso 6.
+// Mejoras permanentes: una gratis al completar cada piso (dos tras los pisos 6 y 7). Nivel 2 tras completar el piso 3, nivel 3 tras completar el piso 6.
 const upOk=l=>{const n=G.up[l.k]||0;return n<3&&(n===0||(n===1&&G.f>=3)||(n===2&&G.f>=6))};
 function upGift(){if(!G.upP||G.scr!=='s')return;const L=UPGV();if(!L.some(upOk)){G.upP=0;G.upG=G.f;return}const MC={l:'#4aa8ff',a:'#ffc83d',k:'#ff6a4a',c:'#4ee07a'};
-  ov(`<div class="mjh"><h2>${T2('Piso','Floor')} ${G.f} ${T2('completado','cleared')}</h2></div><p class="gzUgP">${T2('Como premio, elige una mejora permanente gratis.','As a reward, pick one free permanent upgrade.')}</p><div class="mjg">${L.map(l=>{const lv=G.up[l.k]||0,n=l.t[lv],ok=upOk(l);return `<div class="mjc${n?'':' max'}${ok?' can':' gzLk'}" style="--cc:${MC[l.k]}"><div class="mjcn">${l.m}</div><div class="mjim"><img src="${upImg(l.k,n?lv:2)}" alt=""></div><div class="mjpp">${[0,1,2].map(i=>`<u class="${lv>i?'on':''}"></u>`).join('')}</div><b class="mjtt">${n?n[0]:l.t[2][0]}</b><p class="mjd">${n?n[1]:T2('Nivel máximo alcanzado','Max level reached')}</p>${ok?`<button class="mjb" onclick="upTake('${l.k}')">${T2('Elegir','Choose')}</button>`:n?`<span class="mjmx">${T2('Tras el piso','After floor')} ${lv===1?3:6}</span>`:`<span class="mjmx">${T2('MÁXIMO','MAX')}</span>`}</div>`}).join('')}</div>`,'big');$('#ov').dataset.k='u'}
-function upTake(k){if(!G.upP)return;const l=UPG.find(x=>x.k===k);if(!l||!upOk(l))return;G.up[k]++;G.upP=0;G.upG=G.f;if(stOn()){STATS.bu=STATS.bu||{};const uk=k+(G.up[k]-1);STATS.bu[uk]=(STATS.bu[uk]||0)+1;stSave()}if(k==='a')G.hp+=1000;ov();try{saveRun('s')}catch(e){}render()}
+  ov(`<div class="mjh"><h2>${T2('Piso','Floor')} ${G.f} ${T2('completado','cleared')}</h2></div><p class="gzUgP">${(G.upT||1)>1?(G.upP>1?T2('Como premio, elige dos mejoras permanentes gratis (1 de 2).','As a reward, pick two free permanent upgrades (1 of 2).'):T2('¡Bien! Ahora elige tu segunda mejora gratis (2 de 2).','Nice! Now pick your second free upgrade (2 of 2).')):T2('Como premio, elige una mejora permanente gratis.','As a reward, pick one free permanent upgrade.')}</p><div class="mjg">${L.map(l=>{const lv=G.up[l.k]||0,n=l.t[lv],ok=upOk(l);return `<div class="mjc${n?'':' max'}${ok?' can':' gzLk'}" style="--cc:${MC[l.k]}"><div class="mjcn">${l.m}</div><div class="mjim"><img src="${upImg(l.k,n?lv:2)}" alt=""></div><div class="mjpp">${[0,1,2].map(i=>`<u class="${lv>i?'on':''}"></u>`).join('')}</div><b class="mjtt">${n?n[0]:l.t[2][0]}</b><p class="mjd">${n?n[1]:T2('Nivel máximo alcanzado','Max level reached')}</p>${ok?`<button class="mjb" onclick="upTake('${l.k}')">${T2('Elegir','Choose')}</button>`:n?`<span class="mjmx">${T2('Tras el piso','After floor')} ${lv===1?3:6}</span>`:`<span class="mjmx">${T2('MÁXIMO','MAX')}</span>`}</div>`}).join('')}</div>`,'big');$('#ov').dataset.k='u'}
+function upTake(k){if(!G.upP)return;const l=UPG.find(x=>x.k===k);if(!l||!upOk(l))return;G.up[k]++;G.upP=Math.max(0,(G.upP|0)-1);if(G.upP&&!UPGV().some(upOk))G.upP=0;if(!G.upP)G.upG=G.f;if(stOn()){STATS.bu=STATS.bu||{};const uk=k+(G.up[k]-1);STATS.bu[uk]=(STATS.bu[uk]||0)+1;stSave()}if(k==='a')G.hp+=1000;ov();try{saveRun('s')}catch(e){}render();if(G.upP)upGift()}
 // ===== Tienda =====
 function pickCh(){const q=Math.random()*100;let t=q<20?4:q<45?0:q<65?1:q<80?2:q<92?0:3;const ord=[4,0,1,2,3],i=ord.indexOf(t);if(Math.random()<(hasE('sim')?.4:hasE('ima')?.2:0))t=ord[Math.min(4,i+1)];return t}
 const OR=o=>/^p[TAFVE]$/.test(o.id)?0:['ect','mag','lag','sbi'].includes(o.id)?2:o.id==='ubi'?3:o.id==='arc'?4:1;
@@ -4814,7 +4843,7 @@ function runIntro(id,mode){
   at(1000,()=>e.classList.add('t3'));
   at(2900,fin);
   at(400,()=>{e.onclick=fin})}
-function newShop(){if(!G.tut&&!G.mp&&G.f>0&&G.upG!==G.f&&UPGV().some(upOk))G.upP=1;G.nm=nmRoll()&&!bsDone(8)?1:0;G.xg=G.nm||!window.xgRoll?0:xgRoll();G.nmD=0;G.nmF=0;G.nmO={};G.hb={};G.off=null;HOFF();G.rrn=0;G.chests=[pickCh(),pickCh()];G.chest=null;G.note='';reroll(true);if(G.eqF!==G.f){G.eqF=G.f;G.eqo=G.eqBought?null:pickEq()}render()}
+function newShop(){if(!G.tut&&!G.mp&&G.f>0&&G.upG!==G.f&&UPGV().some(upOk)){G.upT=(G.f===6||G.f===7)?2:1;G.upP=G.upT}G.nm=nmRoll()&&!bsDone(8)?1:0;G.xg=G.nm||!window.xgRoll?0:xgRoll();G.nmD=0;G.nmF=0;G.nmO={};G.hb={};G.off=null;HOFF();G.rrn=0;G.chests=[pickCh(),pickCh()];G.chest=null;G.note='';reroll(true);if(G.eqF!==G.f){G.eqF=G.f;G.eqo=G.eqBought?null:pickEq()}render()}
 function reroll(free){if(!free){if(G.gold<rcost())return;G.gold-=rcost();G.rrn=(G.rrn||0)+1}
   const n=hasE('mem')?4:hasE('tar')?3:2;G.fr=FU.map(()=>Math.random()<.5);
   let pool=OBJ.filter(o=>!(G.mpr&&o.id==='rel')&&(o.k==='c'||hasE('moc')||!owned(o))&&(o.k!=='i'||G.sl.some(s=>canEq(o.id,s)))&&(o.id!=='exc'||G.sl.some(s=>s.lv>=3)));
@@ -4824,7 +4853,7 @@ function reroll(free){if(!free){if(G.gold<rcost())return;G.gold-=rcost();G.rrn=(
   window.__gzRr=!free;render()}
 const price=x=>x.free?0:Math.max(1,x.o.p-(hasE('tad')&&OR(x.o)>=1?2:0));
 function buyO(i){const x=G.objs[i],p=price(x);if(G.gold<p)return;const o=x.o;
-  if(o.id==='dca'){if(!compat().length){G.note='No tienes babosas compatibles para el disparo de fusión';return render()}G.gold-=p;stOj('dca');G.dcP=p;G.objs.splice(i,1);G.note='';render();return fuseOv()}
+  if(o.id==='dca'){if(!compat().length){G.note='No tienes babosas compatibles para el disparo de fusión';return render()}G.dcP=p;G.dcX=x;G.note='';render();return fuseOv()}
   if(o.k==='a'&&G.art.length>=maxA()){artFull(i);return}
   G.gold-=p;stOj(o.id);if(o.k==='a'&&stOn()){STATS.ba=STATS.ba||{};STATS.ba[o.id]=(STATS.ba[o.id]||0)+1;stSave()}
   if(o.k==='i')G.inv.push(o.id);else if(o.k==='a')G.art.push(o.id);
@@ -4887,8 +4916,8 @@ function sellI(i){G.gold+=Math.ceil(oi(G.inv[i]).p/2);G.inv.splice(i,1);render()
 const DCA={k:'u',id:'dca',n:'Doble cañón',d:'Permite combinar dos babosas en un disparo de fusión siempre y cuando sean compatibles. Solo puede aparecer en la tienda si tienes un Vitalis Cristal en tu inventario o equipado a una babosa.',p:10};
 const compat=()=>FU.map((f,i)=>[f,i]).filter(([f])=>G.sl.some(s=>s.id===f[1]&&!s.fu)&&G.sl.some(s=>s.id===f[2]&&!s.fu));
 const fuPic=n=>FUPV[n]?`<img class="fui" src="${FUPV[n]}" alt="">`:`<img class="fui" data-fp="${n}" alt="">`;
-function fuseOv(){const c=compat();c.forEach(([f])=>fuPv(f));ov(`<div class="fuh"><span class="fuG">${oe(DCA)}</span><div><h2 class="fuT">Doble cañón</h2><p>${T2('Elige qué fusión quieres disparar. Las dos babosas se unen en una sola, siempre a nivel máximo.','Choose which fusion to fire. Both slugs merge into one, always at max level.')}</p></div></div><div class="fugr">${c.map(([f,i],q)=>{const A=S[f[1]],B=S[f[2]],hp=Math.round((A.hp+B.hp)/2),dm=FUSDM[f[0]]||Math.round((A.dmg+B.dmg)/2),fc=(A.slow||B.slow)?3.5:2.5;return `<button class="fuc" style="--c1:${CL[A.el]||'#888'};--c2:${CL[B.el]||'#888'};--i:${q}" onclick="fuse(${i})"><div class="fupc">${fuPic(f[0])}</div><div class="fubd"><b class="fun">${f[0]}</b><div class="fucm"><span>${ic(A,'ic','')}${nm({id:f[1]})}</span><i>+</i><span>${ic(B,'ic','')}${nm({id:f[2]})}</span></div>${stBx([[T2('Vida','HP'),hp,'hp'],[T2('Daño','Damage'),dm,'dm'],[T2('Carga','Charge'),'1','ch','≈'+fc]],'fust3')}<p class="fud">${FD[f[0]]||''}</p></div><span class="fugo">${T2('Fusionar','Fuse')}</span></button>`}).join('')}</div><button class="g fucx" onclick="ov();G.gold+=G.dcP||0;render()">${T2('Cancelar','Cancel')}</button>`,'fuov');let k=0;const fl=()=>{document.querySelectorAll('img[data-fp]').forEach(m=>{const u=FUPV[m.dataset.fp];if(u){m.src=u;m.removeAttribute('data-fp')}});if(++k<12&&document.querySelector('img[data-fp]'))setTimeout(fl,250)};setTimeout(fl,120)}
-function fuse(i){const f=FU[i],a=G.sl.find(s=>s.id===f[1]&&!s.fu),b=G.sl.find(s=>s.id===f[2]&&!s.fu);if(!a||!b)return;ov();
+function fuseOv(){const c=compat();c.forEach(([f])=>fuPv(f));ov(`<div class="fuh"><span class="fuG">${oe(DCA)}</span><div><h2 class="fuT">Doble cañón</h2><p>${T2('Elige qué fusión quieres disparar. Las dos babosas se unen en una sola, siempre a nivel máximo.','Choose which fusion to fire. Both slugs merge into one, always at max level.')}</p></div></div><div class="fugr">${c.map(([f,i],q)=>{const A=S[f[1]],B=S[f[2]],hp=Math.round((A.hp+B.hp)/2),dm=FUSDM[f[0]]||Math.round((A.dmg+B.dmg)/2),fc=(A.slow||B.slow)?3.5:2.5;return `<button class="fuc" style="--c1:${CL[A.el]||'#888'};--c2:${CL[B.el]||'#888'};--i:${q}" onclick="fuse(${i})"><div class="fupc">${fuPic(f[0])}</div><div class="fubd"><b class="fun">${f[0]}</b><div class="fucm"><span>${ic(A,'ic','')}${nm({id:f[1]})}</span><i>+</i><span>${ic(B,'ic','')}${nm({id:f[2]})}</span></div>${stBx([[T2('Vida','HP'),hp,'hp'],[T2('Daño','Damage'),dm,'dm'],[T2('Carga','Charge'),'1','ch','≈'+fc]],'fust3')}<p class="fud">${FD[f[0]]||''}</p></div><span class="fugo">${T2('Fusionar','Fuse')}</span></button>`}).join('')}</div><button class="g fucx" onclick="ov();G.dcX=null;G.dcP=0;render()">${T2('Cancelar','Cancel')}</button>`,'fuov');let k=0;const fl=()=>{document.querySelectorAll('img[data-fp]').forEach(m=>{const u=FUPV[m.dataset.fp];if(u){m.src=u;m.removeAttribute('data-fp')}});if(++k<12&&document.querySelector('img[data-fp]'))setTimeout(fl,250)};setTimeout(fl,120)}
+function fuse(i){const f=FU[i],a=G.sl.find(s=>s.id===f[1]&&!s.fu),b=G.sl.find(s=>s.id===f[2]&&!s.fu);if(!a||!b)return;if(G.dcX){const pp=G.dcP||0,j=G.objs.indexOf(G.dcX);if(G.gold<pp){G.dcX=null;G.dcP=0;ov();return render()}G.gold-=pp;if(j>=0)G.objs.splice(j,1);stOj('dca');G.dcX=null;G.dcP=0}ov();
   const A=S[f[1]],B=S[f[2]],slow=A.slow||B.slow;S[f[0]]={n:f[0],elx:'Fusión',el:f[5],r:3,hp:Math.round((A.hp+B.hp)/2),dmg:FUSDM[f[0]]||Math.round((A.dmg+B.dmg)/2),cr:f[6],ab:f[4],slow:0,img:A.img,at:FD[f[0]]||('Fusión de '+f[1]+' y '+f[2]+'.'),ds:'Nació de la unión de '+f[1]+' y '+f[2]+'.'};
   stFu(f[0]);fuImg(f[0],A,B);if(a.it)G.inv.push(a.it);if(b.it)G.inv.push(b.it);
   const ns={...mkS(f[0]),lv:1,fu:1,fc:slow?425:325},ix=G.sl.indexOf(a);G.sl=G.sl.filter(s=>s!==b);G.sl[G.sl.indexOf(a)]=ns;render();try{fuAnim(f[0],f[1],f[2])}catch(e){}}
@@ -5116,7 +5145,7 @@ function pdSlugs(){const q=pdN(G.pq2),li=BASE.filter(x=>gzPf(x)&&(!G.pfr.length|
  ${pdOw(d.n)?'':'<div class="mu" style="margin-top:8px"><span class="lkic"></span>No desbloqueada</div>'}${starsH(k)}${pdStats(d)}
  <p><b>Habilidad:</b> ${d.at}</p>${fx.length?`<div class="pdrl"><b>Efectos</b>${fx.map(c=>`<button class="g sm pdch" data-k="x:${c}" onclick="pdGo('e',this.dataset.k)">${pdFxI(c)}${(SX[c]||BF[c])[0]}</button>`).join('')}</div>`:''}<p><b>Descripción:</b> ${d.ds}</p><p><b>Fusiones:</b><br>${fusL(k)}</p></div></div>`}
 function gzSlT(){const o=G.sl,o0=G.sl&&G.sl[0];try{if(!G.sl)G.sl=[];G.sl[0]=mkS('Infierno');return tile0(0)}catch(e){return null}finally{if(o){if(o0===undefined)o.splice(0,1);else o[0]=o0}G.sl=o}}
-function gzPdTi(t){const bg=t[1];if(t[4])return`<div class="pdti gzpdt"><span class="t sh-${t[4]}" style="background:${bg}"></span></div>`;const m=/^url\(([^)]+)\)\s+center\/\d+%\s+no-repeat$/.exec(bg||'');if(m&&!t[3])return`<div class="pdti gzpdi"><img src="${m[1]}" alt=""></div>`;return`<div class="pdti" style="background:${bg}">${t[3]?`<span class="pdte">${t[3]}</span>`:''}</div>`}
+function gzPdTi(t){const bg=t[1];if(t[4])return`<div class="pdti gzpdt"><span class="t sh-${t[4]}" style="background:${bg}"></span></div>`;const m=/^url\(([^)]+)\)\s+center\/\d+%\s+no-repeat(?:,\s*linear-gradient\([^)]*\))?$/.exec(bg||'');if(m&&!t[3])return`<div class="pdti gzpdi"><img src="${m[1]}" alt=""></div>`;return`<div class="pdti" style="background:${bg}">${t[3]?`<span class="pdte">${t[3]}</span>`:''}</div>`}
 function pdTiles(){const sl=S.Infierno?`radial-gradient(circle closest-side,transparent 80%,#2d8cff 82%,#2d8cff 96%,transparent 100%),url(${IMG[S.Infierno.img]}) center/84% no-repeat,radial-gradient(circle,#fff8,#3a9ae0 74%)`:'#3a9ae0',t=c=>tile(c)[1];
  const gs=gzSlT();return[['Ficha de babosa',gs?gs[1]:sl,'Cada babosa de tu arsenal tiene su propia ficha. Combina 3 para cargar 1/3 de nivel, 4 para la mitad y 5 para un nivel entero.',undefined,gs?gs[0]:''],
  ['Ficha de curación',t(5),'Al combinarla te restaura vida.'],
@@ -5741,10 +5770,10 @@ const HBD=[["obox", "Slug Box", "Slug Box", "c", 7, "", ""], ["omegamorph", "Meg
 const HBREQ={"Earth": 30, "Water": 30, "Fire": 30, "Air": 30, "Energy": 30, "Shadow": 30, "Metal": 15, "Plant": 15, "Ice": 15, "Sticky": 15, "Explosive": 15, "Magma": 15, "Toxic": 15, "Sound": 15, "Electricity": 15, "Light": 15, "Psychic": 15, "Unclassified": 15};
 
 const gemI=()=>`<img class="gem" src="${GEMI0}" alt="">`;
-let XF={nmk:0,shp:0};try{XF={...XF,...(JSON.parse(localStorage.getItem('sirxf')||'{}')||{})}}catch(e){}
+let XF={nmk:0,shp:1};try{XF={...XF,...(JSON.parse(localStorage.getItem('sirxf')||'{}')||{})}}catch(e){}XF.shp=1;
 G.nmk=!!XF.nmk;
 const xfSave=()=>{try{localStorage.setItem('sirxf',JSON.stringify(XF))}catch(e){}};
-function xfTog(){const on=!(XF.nmk||XF.shp);XF.nmk=XF.shp=on?1:0;G.nmk=!!on;xfSave();shSync();toast(on?T2('Funciones experimentales: Nightmarket y Tienda desbloqueadas','Experimental features: Nightmarket and Market unlocked'):T2('Funciones experimentales: Nightmarket y Tienda ocultas','Experimental features: Nightmarket and Market hidden'));if(G.scr==='shp'&&!on){G.scr='m';render()}}
+function xfTog(){const on=!XF.nmk;XF.nmk=on?1:0;XF.shp=1;G.nmk=!!on;xfSave();shSync();toast(on?T2('Función experimental: Nightmarket desbloqueado','Experimental feature: Nightmarket unlocked'):T2('Función experimental: Nightmarket oculto','Experimental feature: Nightmarket hidden'))}
 let SHX={g:0,own:[],on:[],hb:null},IMG0=null;
 const shSave=()=>{try{localStorage.setItem(PK('sirshp'),JSON.stringify(SHX))}catch(e){}};
 function shLoad(){let o=null;try{o=JSON.parse(localStorage.getItem(PK('sirshp'))||'null')}catch(e){}
@@ -8032,7 +8061,7 @@ window.xgRoll=function(){try{if(typeof G==='undefined'||G.mp||!xgMpOk()||G.tut||
   const fs=sd==='MECHAWASH'?'mw':(sd==='PIZZA'||sd==='PIZZAREBOTE')?'pz':'';if(fs){G.xgU[fs]=1;return {k:fs,d:0}}// con estas semillas sale en todas las tiendas
   for(const k of ['mw','pz']){if(G.xgU[k])continue;if(Math.random()<XG_P)c.push(k)}
   if(!c.length)return 0;const k=c[rnd(c.length)];G.xgU[k]=1;return {k,d:0}}catch(e){return 0}};
-window.xgOn=function(){try{return G.xg&&G.xg.k&&!G.mp&&xgMpOk()?G.xg.k:''}catch(e){return ''}};
+window.gzMgAS=()=>({kb:AS.kb,mb:AS.mb});window.xgOn=function(){try{return G.xg&&G.xg.k&&!G.mp&&xgMpOk()?G.xg.k:''}catch(e){return ''}};
 window.xgLab=function(){return xgOn()==='mw'?'MechaWash':'Pizza Rebote'};
 const XPX=(g,c)=>`<svg class="xgpx" viewBox="0 0 ${g[0].length} ${g.length}" shape-rendering="crispEdges" aria-hidden="true">${g.map((r,y)=>[...r].map((ch,x)=>ch==='X'?`<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"/>`:'').join('')).join('')}</svg>`;
 const XI_BUB=['...XXX.....','..X...X....','.X.....X...','.X..X..X.XX','.X.....XX..X','..X...X.X..X','...XXX...XX.','.XX.........','X..X.......','X..X.......','.XX........'].map(r=>r.padEnd(12,'.').slice(0,12));
@@ -8093,6 +8122,15 @@ body:not(.wide) #sn .xgemb .xgp{min-height:9em}
 
 </script>
 <script id="gzitems">
+// Traducción que faltaba en el duelo multijugador
+try{Object.assign(TRD,{'Tú':'You'});TRE=null;TRCa.clear()}catch(e){}
+// Pantalla de Minijuegos (menú lateral): juego libre de Pizza Rebote y MechaWash
+window.mgOv=function(){const A=window.gzMgAS?gzMgAS():{};
+ const card=(k,img,b,i,who,tx,fn)=>`<div role="button" tabindex="0" class="mgc mg${k}" onclick="${fn}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">${img?`<img src="${img}" alt="${who}">`:''}<span class="mgt"><span class="mgl"><b>${b}</b><i>${i}</i></span><small>${tx}</small><em>${who}</em></span><span class="mgp">${T2('Jugar','Play')}</span></div>`;
+ ov(`<div class="mgx"><h2>${T2('Minijuegos','Minigames')}</h2><p class="mgs">${T2('Juega cuando quieras para practicar. En una partida también pueden aparecer en la tienda, y allí sí dan recompensas.','Play anytime to practice. They can also show up in a run shop, where they give rewards.')}</p>`
+  +card('pz',A.mb,'PIZZA','REBOTE','Mario Bravado',T2('Prepara pizzas combinando ingredientes con tiros con truco.','Make pizzas by matching toppings with trick shots.'),"ov();window.PZ&&PZ.open()")
+  +card('mw',A.kb,'MECHA','WASH','Kord',T2('Lava Mecas con espuma y agua antes de que se ensucien.','Wash Mechas with foam and water before they get dirty.'),"ov();window.MW&&MW.open(true)")
+  +`<button class="g" style="width:100%" onclick="ov()">${T2('Volver','Back')}</button></div>`,'pxo')};
 // Regalo de Navidad: Christmas Narwhaddle para todo el que entre hasta el 5 de enero de 2027 (incluido), una vez por perfil
 window.gzXmas=function(){try{if(Date.now()>=new Date(2027,0,6).getTime())return;const K=PK('sirgx26');if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
  if(!SHX.own.includes('c50')){SHX.own.push('c50');if(!SHX.on.includes('c50'))SHX.on.push('c50');shSave();shApply();window.gzXmasPop=1}}catch(e){}};
